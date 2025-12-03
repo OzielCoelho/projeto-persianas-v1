@@ -1,0 +1,106 @@
+.footer {
+  background: #f8f9fa;
+  color: #333;
+  padding: 60px 20px 20px;
+  margin-top: 100px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-info h2 {
+  color: #007bff;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.footer-info p {
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+.footer-social h3,
+.footer-form h3 {
+  margin-bottom: 10px;
+  color: #007bff;
+}
+
+.footer-social .icons {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-social a {
+  font-size: 1.5rem;
+  color: #333;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  color: #007bff;
+}
+
+.footer-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-form input,
+.footer-form textarea {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.footer-form input:focus,
+.footer-form textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.footer-form button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer-form button:hover {
+  background: #0056b3;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 15px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-form textarea {
+    resize: none;
+  }
+}

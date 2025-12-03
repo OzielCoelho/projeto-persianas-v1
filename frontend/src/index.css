@@ -1,0 +1,308 @@
+/* Importar fonte Roboto */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap');
+
+:root{
+  --header-height: 72px;
+  --accent: #00c864;
+  --bg: #1a1a1a;
+  --card-bg: #2a2a2a;
+  --muted: #cfcfcf;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 300;
+  background-color: var(--bg);
+  color: #FFFFFF;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: linear-gradient(180deg, rgba(26,26,26,0.95), rgba(26,26,26,0.9));
+  z-index: 1000;
+  padding: 0.8rem 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* Reservar espaço para o header fixo quando o menu não está aberto */
+.app { padding-top: var(--header-height); }
+
+/* Quando o menu móvel estiver aberto (JS adiciona 'nav-open' ao <body>),
+   fazer o header fluir no documento para não sobrepor o conteúdo.
+   Também removemos o padding-top aplicado à .app que reserva espaço para o header fixo. */
+body.nav-open .header {
+  position: static;
+  width: 100%;
+  height: auto;
+  box-shadow: none;
+  background: linear-gradient(180deg, rgba(26,26,26,0.98), rgba(26,26,26,0.98));
+  padding-bottom: 12px;
+}
+
+/* Remove o espaçamento superior usado para header fixo enquanto o menu estiver aberto */
+body.nav-open .app { padding-top: 0; }
+
+/* Pull hero background up under the fixed header to remove the visible gap */
+.hero {
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: 0;
+}
+
+/* When mobile nav is open the header flows in document - reset hero spacing to avoid overlap */
+body.nav-open .hero {
+  margin-top: 0;
+  padding-top: var(--header-height);
+}
+
+.logo { font-weight: 500; font-size: 1.25rem; letter-spacing: 0.4px; }
+.nav { display: flex; gap: 22px; align-items: center; }
+.nav a { color: #FFFFFF; text-decoration: none; transition: color 0.18s, transform 0.18s; padding: 6px 8px; border-radius: 6px; }
+.nav a:hover { color: var(--accent); transform: translateY(-2px); background: rgba(255,255,255,0.02); }
+.menu-toggle { display: none; font-size: 28px; background: none; border: none; cursor: pointer; color: #FFFFFF; }
+.nav.open { display: flex; flex-direction: column; gap: 10px; }
+
+.section-title { text-align: center; font-size: 2rem; margin-bottom: 28px; color: #FFFFFF !important; }
+
+.section-title { text-align: center; font-size: 2rem; margin-bottom: 28px; color: #FFFFFF !important; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; max-width: 1200px; margin: 0 auto; }
+
+/* Ajuste: espaçar 'Nossas Persianas' entre o hero e o catálogo */
+#persianas {
+  margin-top: 40px; /* distancia o título do hero */
+  padding: 8px 16px 22px; /* espaço interno antes do grid */
+}
+
+#persianas .section-title {
+  margin: 0 auto 18px;
+  text-align: center;
+  font-size: 2.25rem;
+  line-height: 1.04;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center; /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente */
+  height: 88px; /* altura da faixa do título */
+}
+
+@media (max-width: 480px) {
+  #persianas .section-title { height: 64px; font-size: 1.6rem; }
+}
+
+/* Centralizar o grid e limitar a largura para alinhamento com o título */
+#persianas .grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 1024px) {
+  #persianas .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  #persianas .grid { grid-template-columns: 1fr; }
+}
+.card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.6); transition: transform 0.28s ease, box-shadow 0.28s ease; border: 1px solid rgba(255,255,255,0.03); }
+.card:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(0,0,0,0.7); border-color: rgba(0,200,100,0.15); }
+.card img { width: 100%; height: 220px; object-fit: cover; display:block; }
+.card-content { padding: 14px 16px; }
+.card-content h4 { font-size: 1.1rem; margin: 8px 0 6px; color: #fff; }
+.card-content p { color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
+.card-content h4 { font-size: 1.3rem; margin: 15px 0 5px 0; color: #FFFFFF; }
+.card-content p { color: #FFFFFF; }
+
+.benefit { background: var(--card-bg); padding: 30px; border-radius: 12px; text-align: center; transition: all 0.3s ease; border: 1px solid transparent; }
+.benefit:hover { border-color: rgb(0,200,0); }
+.benefit h4 { color: rgb(0,200,0); margin-bottom: 10px; }
+.benefit p { color: #FFFFFF; }
+
+.footer { background: transparent; color: #FFFFFF; padding: 36px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.02); }
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .container { flex-direction: column; align-items: center; }
+  .nav { display: none; }
+  .nav.open { display: flex; }
+  .menu-toggle { display: block; }
+  .hero h2 { font-size: 2rem; }
+  .hero p { font-size: 1rem; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+}
+
+@media (max-width: 480px) {
+  .hero h2 { font-size: 1.6rem; }
+  .hero p { font-size: 0.9rem; }
+}
+
+/* Form styles */
+.sobmedida-page { max-width: 900px; margin: 24px auto; padding: 20px; }
+.sobmedida-page form { display: grid; gap: 12px; }
+.sobmedida-page input[type="text"], .sobmedida-page input[type="tel"], .sobmedida-page input[type="email"], .sobmedida-page input[type="password"], .sobmedida-page input[type="date"] { background: #111; border: 1px solid rgba(255,255,255,0.06); padding: 12px 14px; border-radius: 8px; color: #fff; }
+.sobmedida-page button { background: var(--accent); color: #081219; padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; }
+.form-error { color: #ffb4b4; background: rgba(255, 180, 180, 0.06); padding: 8px 10px; border-radius: 6px; font-size: 0.95rem; }
+.form-success { color: #b8ffd1; background: rgba(40, 120, 70, 0.06); padding: 8px 10px; border-radius: 6px; font-size: 0.95rem; }
+
+/* Spinner */
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid rgba(255,255,255,0.08);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 18px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Hero background image */
+.hero {
+  /* voltar para gradiente escuro suave (mais neutro e elegante) */
+  background: linear-gradient(180deg, #0b0b0c 0%, #161616 60%, #1f1f1f 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: 80vh; /* exibir mais da imagem do hero */
+  display: flex;
+  align-items: center; /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+  background-size: cover;
+  background-position: center center;
+}
+
+/* textura sutil por cima do gradiente para dar profundidade */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0 2px, transparent 2px 24px);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.hero .overlay {
+  background: linear-gradient(180deg, rgba(10,10,10,0.25) 0%, rgba(10,10,10,0.65) 80%);
+  /* Overlay semitransparente por cima da imagem para legibilidade */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  padding: 36px 20px;
+  margin: 0 20px;
+  /* espaçamento confortável ao redor do conteúdo */
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 880px;
+  padding: 28px 20px; 
+  margin: 0 20px;
+  text-align: center; /* centralizar o texto */
+  color: #fff;
+}
+.hero h2 { font-size: 3rem; line-height: 1.02; margin-bottom: 0.6rem; color: #FFFFFF; }
+.hero p { font-size: 1.125rem; margin-bottom: 1.4rem; color: rgba(255,255,255,0.92); }
+
+/* CTA com melhor contraste e foco visível */
+.btn {
+  background: var(--accent);
+  color: #081219;
+  padding: 12px 28px;
+  border-radius: 26px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s, box-shadow 0.18s;
+  box-shadow: 0 8px 28px rgba(0,200,100,0.12);
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 34px rgba(0,200,100,0.16); }
+.btn:focus { outline: 3px solid rgba(0,200,100,0.16); outline-offset: 3px; }
+
+/* Ensure lazy images have smooth fade */
+img[loading="lazy"] { opacity: 0; transition: opacity 360ms ease-in; }
+img[loading="lazy"].loaded { opacity: 1; }
+
+/* Layout: centralizar verticalmente páginas específicas (UX) */
+.produtos-page .container,
+.sobmedida-page,
+.contato-page {
+  min-height: calc(100vh - var(--header-height) - 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centra verticalmente */
+  align-items: center; /* centra horizontalmente os conteúdos principais */
+  padding: 24px 20px;
+}
+
+/* Para a listagem de produtos, manter a grid com largura máxima e deixar o título centralizado */
+.produtos-page .container { align-items: stretch; }
+.produtos-page .section-title { text-align: center; margin-top: 8px; }
+.produtos-page .grid { margin-top: 20px; }
+
+/* Formularios: largura controlada e inputs com foco visível */
+.sobmedida-page form { width: 100%; max-width: 720px; background: rgba(255,255,255,0.02); padding: 22px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.sobmedida-page input[type="text"], .sobmedida-page input[type="tel"], .sobmedida-page input[type="email"], .sobmedida-page input[type="password"], .sobmedida-page input[type="date"], .sobmedida-page select, .sobmedida-page textarea {
+  width: 100%; box-sizing: border-box; margin-bottom: 10px; font-size: 16px;
+  background: #0f1112; border: 1px solid rgba(255,255,255,0.06); padding: 12px 14px; border-radius: 8px; color: #fff;
+}
+.sobmedida-page input:focus, .sobmedida-page textarea:focus, .sobmedida-page select:focus {
+  outline: none; box-shadow: 0 0 0 4px rgba(0,200,100,0.08); border-color: var(--accent);
+}
+.sobmedida-page button { width: 100%; max-width: 260px; display: inline-block; }
+
+/* Centralizar o botão de enviar pedido na página SobMedida */
+.sobmedida-page form button[type="submit"] {
+  display: block;
+  margin: 16px auto 0;
+}
+
+/* Contato: conteúdo centralizado e cartão */
+.contato-page { text-align: center; }
+.contato-page > .contact-card { width: 100%; max-width: 720px; background: rgba(255,255,255,0.02); padding: 28px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.contato-page p { color: rgba(255,255,255,0.9); margin-bottom: 8px; }
+
+/* Espaçamento entre o título 'QUEM SOMOS?' e o parágrafo seguinte */
+.contato-page h2#quem-somos { margin-bottom: 18px; }
+
+/* Espaçamento e estilo leve para a seção 'QUEM SOMOS?' */
+
+
+/* Aumentar legibilidade do título nas páginas */
+.produtos-page .section-title, .sobmedida-page h1, .contato-page h1 { font-size: 2rem; margin-bottom: 14px; }
+
+@media (max-width: 768px) {
+  .produtos-page .grid { grid-template-columns: 1fr; }
+  .sobmedida-page form { padding: 18px; }
+}
